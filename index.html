@@ -8,26 +8,575 @@
 <title>Metanoïa Entreprise</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0 auto;max-width:960px;padding:16px;font:15px/1.5 Sora,system-ui,sans-serif;color:#f4f7ff;background:#071033}
-header,.ligne,.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-input,select,button{font:inherit;font-size:16px;color:#fff;background:#0b1745;border:1px solid #38467a;border-radius:10px;padding:9px 14px;max-width:100%}
-button{cursor:pointer}.p{background:#2f6bff;border-color:#2f6bff}
-form,dialog{display:grid;gap:10px}dialog:not([open]){display:none}
-#connexion{max-width:380px;margin:12vh auto}dialog{color:#fff;background:#0b1745;border:1px solid #38467a;border-radius:18px;width:min(420px,92%)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.stats div,.ligne{background:#101d52;border-radius:14px;padding:14px}.stats b{display:block;font-size:1.6rem}
-.ligne{margin:8px 0;overflow-wrap:anywhere}.ligne small{display:block;color:#a7b1cc}
-#msg{position:fixed;bottom:12px;left:12px;right:12px;background:#2f3f8f;border-radius:10px;padding:10px;text-align:center}
+:root {
+  color-scheme: dark;
+  --fond: #080d18;
+  --surface: #0f1626;
+  --surface-2: #141d31;
+  --surface-hover: #19243c;
+  --bord: rgba(255, 255, 255, 0.085);
+  --bord-fort: rgba(255, 255, 255, 0.16);
+  --accent: #3b66f5;
+  --accent-hover: #4e76ff;
+  --accent-doux: rgba(59, 102, 245, 0.15);
+  --texte: #f1f4fa;
+  --gris: #94a1b8;
+  --gris-doux: #68758e;
+  --alerte: #f0b45a;
+  --alerte-fond: rgba(240, 180, 90, 0.1);
+  --danger: #f27488;
+  --danger-fond: rgba(242, 116, 136, 0.1);
+  --rayon: 14px;
+  --rayon-sm: 10px;
+  --ombre: 0 20px 44px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 400 14.5px/1.55 Sora, system-ui, -apple-system, sans-serif;
+  color: var(--texte);
+  background:
+    radial-gradient(ellipse 75% 40% at 50% -12%, rgba(36, 62, 128, 0.24), transparent 70%),
+    var(--fond);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 64px;
+}
+
+/* --- En-tête --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 15px 24px;
+  background: rgba(8, 13, 24, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bord);
+}
+
+header > b {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+header > b::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-doux);
+}
+
+#qui {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gris);
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+#qui:empty { display: none; }
+
+/* --- Connexion --- */
+#connexion {
+  max-width: 400px;
+  margin: 11vh auto 0;
+  padding: 28px;
+  display: grid;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: 18px;
+  box-shadow: var(--ombre);
+}
+#connexion h2 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+/* --- Conteneur principal & Grille avec barre latérale --- */
+main#tableau {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Navigation par onglets (latérale sur desktop) */
+.tabs {
+  position: sticky;
+  top: 76px;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.tabs button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--gris);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tabs button:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--texte);
+  border-color: transparent;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--accent-doux);
+  color: #a3beff;
+  border-color: rgba(59, 102, 245, 0.35);
+}
+
+.contenu-onglets {
+  min-width: 0;
+}
+
+[data-vue] {
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.panneau-titre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.panneau-titre h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--texte);
+}
+.panneau-titre span {
+  font-size: 0.82rem;
+  color: var(--gris-doux);
+}
+
+h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin: 0 0 12px;
+}
+
+/* --- Contrôles --- */
+input, select, button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--texte);
+  background: var(--fond);
+  border: 1px solid var(--bord-fort);
+  border-radius: var(--rayon-sm);
+  padding: 10px 13px;
+  max-width: 100%;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input::placeholder { color: var(--gris-doux); }
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-doux);
+}
+
+button:focus-visible {
+  outline: 2px solid #8fb0ff;
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--surface-2);
+  border-color: var(--bord-fort);
+}
+button:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 255, 255, 0.26);
+}
+button:active { transform: translateY(1px); }
+
+button.p {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+button.p:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+#sortir {
+  padding: 7px 13px;
+  font-size: 0.8rem;
+  background: transparent;
+  color: var(--gris);
+}
+#sortir:hover {
+  color: var(--texte);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Indicateurs (KPI) --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.stats div {
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gris);
+  box-shadow: var(--ombre);
+}
+.stats div:last-child {
+  border-color: rgba(240, 180, 90, 0.24);
+}
+.stats b {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--texte);
+  font-variant-numeric: tabular-nums;
+}
+.stats div:last-child b { color: var(--alerte); }
+
+/* --- Carte de résumé sur la Vue d'ensemble --- */
+.bloc-info {
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 20px;
+  box-shadow: var(--ombre);
+}
+.bloc-info p {
+  margin: 0 0 14px;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+.actions-rapides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --- Barre de recherche et filtres --- */
+.barre {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+}
+#recherche { width: 100%; background: var(--fond); }
+
+/* --- Listes (Membres, Équipe, Journal) --- */
+#membres, #equipe, #journal {
+  display: grid;
+  gap: 8px;
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  padding: 14px 18px;
+  overflow-wrap: anywhere;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.ligne:hover {
+  border-color: var(--bord-fort);
+  background: var(--surface-2);
+}
+.ligne > div:first-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.ligne b {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--texte);
+}
+.ligne small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+.ligne button {
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+#journal .ligne {
+  font-size: 0.83rem;
+  color: var(--gris);
+  padding: 11px 16px;
+  border-left: 3px solid rgba(59, 102, 245, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+#membres > p {
+  margin: 4px 0;
+  padding: 20px;
+  text-align: center;
+  color: var(--gris-doux);
+  background: var(--surface);
+  border: 1px dashed var(--bord);
+  border-radius: var(--rayon);
+}
+
+/* --- Section Équipe --- */
+#f-equipe {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+}
+#f-equipe button.p { grid-column: 1 / -1; justify-self: start; }
+
+/* --- Modale de gestion --- */
+dialog:not([open]) { display: none; }
+dialog {
+  color: var(--texte);
+  background: var(--surface);
+  border: 1px solid var(--bord-fort);
+  border-radius: 18px;
+  width: min(460px, calc(100% - 24px));
+  padding: 24px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+}
+dialog::backdrop {
+  background: rgba(4, 8, 16, 0.72);
+  backdrop-filter: blur(4px);
+}
+dialog form, dialog { display: grid; gap: 11px; }
+dialog h3 {
+  margin: 0 0 4px;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 1.15rem;
+  color: var(--texte);
+}
+dialog label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+#suspendre {
+  background: var(--alerte-fond);
+  border-color: rgba(240, 180, 90, 0.35);
+  color: var(--alerte);
+}
+#suspendre:hover { border-color: var(--alerte); }
+#reactiver {
+  background: var(--accent-doux);
+  border-color: rgba(59, 102, 245, 0.4);
+  color: #9cb8ff;
+}
+#zone-solde {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bord);
+}
+#fermer { background: transparent; color: var(--gris); }
+#fermer:hover { color: var(--texte); }
+#erreur {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--danger);
+  background: var(--danger-fond);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+#erreur:empty { display: none; }
+
+/* --- Notification --- */
+#msg {
+  position: fixed;
+  z-index: 20;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: var(--texte);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+}
+
+/* --- Mobile --- */
+@media (max-width: 820px) {
+  header { padding: 12px 16px; }
+  main#tableau {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 16px;
+  }
+  .tabs {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 6px;
+  }
+  .tabs button {
+    width: auto;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .stats { grid-template-columns: 1fr; }
+  .barre { grid-template-columns: 1fr; }
+  #f-equipe { grid-template-columns: 1fr; }
+  #f-equipe button.p { width: 100%; }
+  #zone-solde { grid-template-columns: 1fr; }
+  input, select, button { font-size: 16px; }
+}
 </style></head><body>
 <header><b>Metanoïa Entreprise</b><span id="qui"></span><button id="sortir" hidden>Se déconnecter</button></header>
 <form id="connexion"><h2>Accès réservé</h2><input name="id" placeholder="Identifiant" aria-label="Identifiant" required autocomplete="username"><input name="code" type="password" placeholder="Code" aria-label="Code" required autocomplete="current-password"><button class="p">Se connecter</button></form>
 <main id="tableau" hidden>
-<div class="stats"><div>Membres<b id="s1"></b></div><div>Metos en circulation<b id="s2"></b></div><div>Suspendus<b id="s3"></b></div></div>
-<div class="barre"><input id="recherche" type="search" placeholder="Rechercher" aria-label="Rechercher"><select id="filtre" aria-label="Filtre"><option value="">Tous</option><option value="1">Suspendus</option></select><button id="export">Exporter CSV</button></div>
-<div id="membres"></div>
-<section id="zone-equipe"><h3>Équipe</h3><form id="f-equipe"><input name="id" placeholder="Identifiant" aria-label="Identifiant" required><input name="code" type="password" placeholder="Code (8 caractères min.)" aria-label="Code" autocomplete="new-password"><select name="role" aria-label="Rôle"><option value="employe">Employé</option><option value="pdg">PDG</option></select><select name="actif" aria-label="Accès"><option value="1">Accès actif</option><option value="">Accès désactivé</option></select><button class="p">Ajouter ou mettre à jour</button></form><div id="equipe"></div></section>
-<h3>Journal des actions</h3><div id="journal"></div></main>
+  <nav class="tabs" role="tablist" aria-label="Navigation tableau de bord">
+    <button type="button" role="tab" data-tab="apercu" aria-selected="true">Vue d’ensemble</button>
+    <button type="button" role="tab" data-tab="membres" aria-selected="false">Membres</button>
+    <button type="button" role="tab" data-tab="equipe" id="tab-equipe" aria-selected="false">Équipe</button>
+    <button type="button" role="tab" data-tab="journal" aria-selected="false">Journal</button>
+  </nav>
+
+  <div class="contenu-onglets">
+    <section data-vue="apercu">
+      <div class="panneau-titre">
+        <h3>Vue d’ensemble</h3>
+        <span>Actualisation automatique toutes les 15 s</span>
+      </div>
+      <div class="stats">
+        <div>Membres<b id="s1"></b></div>
+        <div>Metos en circulation<b id="s2"></b></div>
+        <div>Suspendus<b id="s3"></b></div>
+      </div>
+      <div class="bloc-info">
+        <p>Sélectionnez un onglet pour gérer les comptes membres, ajuster l’équipe ou consulter l’historique des actions.</p>
+        <div class="actions-rapides">
+          <button type="button" class="p" onclick="ouvrirOnglet('membres')">Gérer les membres</button>
+          <button type="button" onclick="ouvrirOnglet('journal')">Voir le journal</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-vue="membres" hidden>
+      <div class="panneau-titre">
+        <h3>Membres</h3>
+        <span>Recherche, filtre et export CSV</span>
+      </div>
+      <div class="barre">
+        <input id="recherche" type="search" placeholder="Rechercher un membre..." aria-label="Rechercher">
+        <select id="filtre" aria-label="Filtre"><option value="">Tous</option><option value="1">Suspendus</option></select>
+        <button id="export">Exporter CSV</button>
+      </div>
+      <div id="membres"></div>
+    </section>
+
+    <section id="zone-equipe" data-vue="equipe" hidden>
+      <div class="panneau-titre">
+        <h3>Équipe</h3>
+        <span>Gestion des accès employés et PDG</span>
+      </div>
+      <form id="f-equipe">
+        <input name="id" placeholder="Identifiant" aria-label="Identifiant" required>
+        <input name="code" type="password" placeholder="Code (8 caractères min.)" aria-label="Code" autocomplete="new-password">
+        <select name="role" aria-label="Rôle"><option value="employe">Employé</option><option value="pdg">PDG</option></select>
+        <select name="actif" aria-label="Accès"><option value="1">Accès actif</option><option value="">Accès désactivé</option></select>
+        <button class="p">Ajouter ou mettre à jour</button>
+      </form>
+      <div id="equipe"></div>
+    </section>
+
+    <section data-vue="journal" hidden>
+      <div class="panneau-titre">
+        <h3>Journal des actions</h3>
+        <span>Traçabilité complète des opérations</span>
+      </div>
+      <div id="journal"></div>
+    </section>
+  </div>
+</main>
 <dialog id="gestion"><h3 id="cible"></h3>
 <label>Durée <select id="duree"><option value="1">1 heure</option><option value="24">24 heures</option><option value="168">7 jours</option><option value="720">30 jours</option><option value="date">Jusqu’à une date</option><option value="">Jusqu’à réactivation</option></select></label>
 <input id="fin" type="datetime-local" aria-label="Date de fin" hidden><input id="motif" placeholder="Motif" aria-label="Motif" maxlength="120">
@@ -44,13 +593,20 @@ window.CONFIG = {
 };
 </script>
 <script>
-const $=s=>document.querySelector(s), C=window.CONFIG;
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), C=window.CONFIG;
 const db=window.supabase.createClient(C.VITE_SUPABASE_URL,C.VITE_SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-let jeton=null, data=null, choisi=null;
+let jeton=null, data=null, choisi=null, ongletActif='apercu';
 const dire=t=>{$('#msg').textContent=t;$('#msg').hidden=!t;clearTimeout(dire.t);dire.t=setTimeout(()=>$('#msg').hidden=true,5000)};
 const texteErreur=e=>e.code==='P0001'?e.message:'Opération impossible. Vérifiez la connexion et le script SQL.';
 function el(tag,texte,classe){const n=document.createElement(tag);n.textContent=texte;if(classe)n.className=classe;return n}
-function sortir(t){jeton=data=choisi=null;$('#gestion').close();['#membres','#equipe','#journal'].forEach(s=>$(s).replaceChildren());$('#qui').textContent='';$('#tableau').hidden=$('#sortir').hidden=true;$('#connexion').hidden=false;if(t)dire(t)}
+function ouvrirOnglet(nom){
+  if(nom==='equipe'&&data&&data.role!=='pdg')return;
+  ongletActif=nom;
+  $$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===nom)));
+  $$('[data-vue]').forEach(s=>s.hidden=s.dataset.vue!==nom);
+}
+$$('[data-tab]').forEach(b=>b.onclick=()=>ouvrirOnglet(b.dataset.tab));
+function sortir(t){jeton=data=choisi=null;$('#gestion').close();['#membres','#equipe','#journal'].forEach(s=>$(s).replaceChildren());$('#qui').textContent='';$('#tableau').hidden=$('#sortir').hidden=true;$('#connexion').hidden=false;ouvrirOnglet('apercu');if(t)dire(t)}
 async function charger(){
   const j=jeton;if(!j)return;
   const r=await db.rpc('e_tableau',{p_jeton:j});
@@ -71,7 +627,8 @@ function peindre(){
     b.onclick=()=>{choisi=m;$('#cible').textContent=m.prenom;$('#motif').value=$('#montant').value=$('#erreur').textContent='';$('#reactiver').hidden=!m.suspendu;$('#zone-solde').hidden=!pdg;$('#gestion').showModal()};
     d.append(g,b);return d}));
   if(!$('#membres').children.length)$('#membres').append(el('p','Aucun membre à afficher.'));
-  $('#zone-equipe').hidden=!pdg;
+  $('#tab-equipe').hidden=!pdg;
+  if(!pdg&&ongletActif==='equipe')ouvrirOnglet('apercu');
   $('#equipe').replaceChildren(...(data.equipe||[]).map(a=>el('div',`${a.identifiant} · ${a.role==='pdg'?'PDG':'Employé'} · ${a.actif?'actif':'désactivé'}`,'ligne')));
   $('#journal').replaceChildren(...data.journal.map(x=>el('div',`${new Date(x.le).toLocaleString('fr-FR')} · ${x.auteur} · ${x.action} · ${x.cible} ${x.detail||''}`,'ligne')));
 }
@@ -79,7 +636,7 @@ $('#connexion').onsubmit=async ev=>{ev.preventDefault();const v=Object.fromEntri
   const r=await db.rpc('e_connexion',{p_id:v.id.trim(),p_code:v.code});
   if(r.error)return dire(texteErreur(r.error));
   if(!r.data)return dire('Accès refusé. Après 5 erreurs, attendez 15 minutes.');
-  jeton=r.data.jeton;ev.target.reset();ev.target.hidden=true;$('#tableau').hidden=$('#sortir').hidden=false;charger()};
+  jeton=r.data.jeton;ev.target.reset();ev.target.hidden=true;$('#tableau').hidden=$('#sortir').hidden=false;ouvrirOnglet('apercu');charger()};
 async function agir(action,plus){
   const r=await db.rpc('e_action',{p_jeton:jeton,p_membre:choisi.id,p_action:action,...plus});
   if(r.error)return $('#erreur').textContent=texteErreur(r.error);
