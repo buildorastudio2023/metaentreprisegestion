@@ -6,29 +6,31 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Metanoïa Entreprise</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: dark;
-  --fond: #080d18;
-  --surface: #0f1626;
-  --surface-2: #141d31;
-  --surface-hover: #19243c;
-  --bord: rgba(255, 255, 255, 0.085);
+  --fond: #060a14;
+  --surface: #0d1424;
+  --surface-2: #121c31;
+  --surface-hover: #17233d;
+  --bord: rgba(255, 255, 255, 0.08);
   --bord-fort: rgba(255, 255, 255, 0.16);
-  --accent: #3b66f5;
-  --accent-hover: #4e76ff;
-  --accent-doux: rgba(59, 102, 245, 0.15);
-  --texte: #f1f4fa;
-  --gris: #94a1b8;
-  --gris-doux: #68758e;
-  --alerte: #f0b45a;
-  --alerte-fond: rgba(240, 180, 90, 0.1);
-  --danger: #f27488;
-  --danger-fond: rgba(242, 116, 136, 0.1);
-  --rayon: 14px;
+  --accent: #4470ff;
+  --accent-hover: #5b83ff;
+  --accent-doux: rgba(68, 112, 255, 0.14);
+  --texte: #f3f6fc;
+  --gris: #9aa8c1;
+  --gris-doux: #687691;
+  --succes: #34d399;
+  --succes-fond: rgba(52, 211, 153, 0.12);
+  --alerte: #f5b95b;
+  --alerte-fond: rgba(245, 185, 91, 0.12);
+  --danger: #f87171;
+  --danger-fond: rgba(248, 113, 113, 0.12);
+  --rayon: 16px;
   --rayon-sm: 10px;
-  --ombre: 0 20px 44px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ombre: 0 22px 48px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +42,8 @@ body {
   font: 400 14.5px/1.55 Sora, system-ui, -apple-system, sans-serif;
   color: var(--texte);
   background:
-    radial-gradient(ellipse 75% 40% at 50% -12%, rgba(36, 62, 128, 0.24), transparent 70%),
+    radial-gradient(ellipse 80% 45% at 50% -15%, rgba(68, 112, 255, 0.2), transparent 72%),
+    radial-gradient(ellipse 50% 30% at 85% 15%, rgba(52, 211, 153, 0.06), transparent 65%),
     var(--fond);
   -webkit-font-smoothing: antialiased;
   padding-bottom: 64px;
@@ -56,30 +59,30 @@ header {
   gap: 12px 18px;
   align-items: center;
   justify-content: space-between;
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 15px 24px;
-  background: rgba(8, 13, 24, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(6, 10, 20, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--bord);
 }
 
 header > b {
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 header > b::before {
   content: "";
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 3px;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-doux);
+  background: linear-gradient(135deg, var(--accent), #7c9cff);
+  box-shadow: 0 0 0 4px var(--accent-doux);
 }
 
 #qui {
@@ -90,43 +93,48 @@ header > b::before {
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: 99px;
-  padding: 5px 12px;
+  padding: 6px 14px;
 }
 #qui:empty { display: none; }
 
 /* --- Connexion --- */
 #connexion {
-  max-width: 400px;
-  margin: 11vh auto 0;
-  padding: 28px;
+  max-width: 410px;
+  margin: 12vh auto 0;
+  padding: 32px 28px;
   display: grid;
   gap: 14px;
   background: var(--surface);
-  border: 1px solid var(--bord);
-  border-radius: 18px;
+  border: 1px solid var(--bord-fort);
+  border-radius: 20px;
   box-shadow: var(--ombre);
 }
 #connexion h2 {
-  margin: 0 0 4px;
-  font-size: 1.35rem;
-  letter-spacing: -0.025em;
+  margin: 0 0 2px;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+#connexion p.sous-titre {
+  margin: -6px 0 8px;
+  font-size: 0.84rem;
+  color: var(--gris);
 }
 
-/* --- Conteneur principal & Grille avec barre latérale --- */
+/* --- Conteneur principal & Grille --- */
 main#tableau {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 26px 24px;
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 26px;
   align-items: start;
 }
 
-/* Navigation par onglets (latérale sur desktop) */
+/* Navigation par onglets */
 .tabs {
   position: sticky;
-  top: 76px;
+  top: 78px;
   display: grid;
   gap: 6px;
   padding: 10px;
@@ -139,7 +147,7 @@ main#tableau {
 .tabs button {
   width: 100%;
   text-align: left;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--gris);
@@ -152,39 +160,37 @@ main#tableau {
   gap: 8px;
 }
 .tabs button:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   color: var(--texte);
-  border-color: transparent;
 }
 .tabs button[aria-selected="true"] {
   background: var(--accent-doux);
-  color: #a3beff;
-  border-color: rgba(59, 102, 245, 0.35);
+  color: #a8c1ff;
+  border-color: rgba(68, 112, 255, 0.35);
 }
 
-.contenu-onglets {
-  min-width: 0;
-}
+.contenu-onglets { min-width: 0; }
 
 [data-vue] {
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn 0.22s ease;
 }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
 }
 
 .panneau-titre {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 16px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 18px;
 }
 .panneau-titre h3 {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-transform: none;
   color: var(--texte);
 }
@@ -210,9 +216,9 @@ input, select, button {
   background: var(--fond);
   border: 1px solid var(--bord-fort);
   border-radius: var(--rayon-sm);
-  padding: 10px 13px;
+  padding: 10px 14px;
   max-width: 100%;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
 }
 
 input::placeholder { color: var(--gris-doux); }
@@ -236,55 +242,68 @@ button {
 }
 button:hover {
   background: var(--surface-hover);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 button:active { transform: translateY(1px); }
 
 button.p {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
   border-color: var(--accent);
   color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(68, 112, 255, 0.65);
 }
 button.p:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  filter: brightness(1.06);
 }
 
 #sortir {
-  padding: 7px 13px;
+  padding: 7px 14px;
   font-size: 0.8rem;
   background: transparent;
   color: var(--gris);
 }
 #sortir:hover {
   color: var(--texte);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* --- Indicateurs (KPI) --- */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 0 0 22px;
 }
 .stats div {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  padding: 20px;
-  font-size: 0.8rem;
+  padding: 22px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--gris);
   box-shadow: var(--ombre);
 }
+.stats div::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0.6;
+}
 .stats div:last-child {
-  border-color: rgba(240, 180, 90, 0.24);
+  border-color: rgba(245, 185, 91, 0.26);
+}
+.stats div:last-child::after {
+  background: linear-gradient(90deg, var(--alerte), transparent);
 }
 .stats b {
   display: block;
   margin-top: 8px;
-  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--texte);
@@ -292,18 +311,18 @@ button.p:hover {
 }
 .stats div:last-child b { color: var(--alerte); }
 
-/* --- Carte de résumé sur la Vue d'ensemble --- */
+/* --- Carte de résumé --- */
 .bloc-info {
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
-  padding: 20px;
+  padding: 22px;
   box-shadow: var(--ombre);
 }
 .bloc-info p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--gris);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 .actions-rapides {
   display: flex;
@@ -317,7 +336,7 @@ button.p:hover {
   grid-template-columns: 1fr auto auto;
   gap: 10px;
   align-items: center;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   padding: 12px;
   background: var(--surface);
   border: 1px solid var(--bord);
@@ -325,10 +344,10 @@ button.p:hover {
 }
 #recherche { width: 100%; background: var(--fond); }
 
-/* --- Listes (Membres, Équipe, Journal) --- */
+/* --- Listes --- */
 #membres, #equipe, #journal {
   display: grid;
-  gap: 8px;
+  gap: 9px;
 }
 
 .ligne {
@@ -342,23 +361,69 @@ button.p:hover {
   border-radius: var(--rayon);
   padding: 14px 18px;
   overflow-wrap: anywhere;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
 }
 .ligne:hover {
   border-color: var(--bord-fort);
   background: var(--surface-2);
 }
-.ligne > div:first-child {
+
+.ligne-gauche {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #b4c8ff;
+  background: var(--accent-doux);
+  border: 1px solid rgba(68, 112, 255, 0.25);
+  text-transform: uppercase;
+}
+
+.ligne-info {
   display: grid;
   gap: 3px;
   min-width: 0;
-  flex: 1 1 260px;
+}
+.ligne-nom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .ligne b {
   font-size: 0.96rem;
   font-weight: 600;
   color: var(--texte);
 }
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.badge.actif {
+  color: var(--succes);
+  background: var(--succes-fond);
+}
+.badge.suspendu {
+  color: var(--alerte);
+  background: var(--alerte-fond);
+}
+
 .ligne small {
   display: block;
   font-size: 0.8rem;
@@ -366,26 +431,26 @@ button.p:hover {
   font-variant-numeric: tabular-nums;
 }
 .ligne button {
-  padding: 7px 14px;
+  padding: 8px 15px;
   font-size: 0.82rem;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
 #journal .ligne {
   font-size: 0.83rem;
   color: var(--gris);
-  padding: 11px 16px;
-  border-left: 3px solid rgba(59, 102, 245, 0.55);
+  padding: 12px 16px;
+  border-left: 3px solid rgba(68, 112, 255, 0.6);
   font-variant-numeric: tabular-nums;
 }
 
 #membres > p {
   margin: 4px 0;
-  padding: 20px;
+  padding: 24px;
   text-align: center;
   color: var(--gris-doux);
   background: var(--surface);
-  border: 1px dashed var(--bord);
+  border: 1px dashed var(--bord-fort);
   border-radius: var(--rayon);
 }
 
@@ -395,7 +460,7 @@ button.p:hover {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   padding: 18px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
@@ -408,21 +473,21 @@ dialog {
   color: var(--texte);
   background: var(--surface);
   border: 1px solid var(--bord-fort);
-  border-radius: 18px;
-  width: min(460px, calc(100% - 24px));
-  padding: 24px;
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  border-radius: 20px;
+  width: min(470px, calc(100% - 24px));
+  padding: 26px;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.78);
 }
 dialog::backdrop {
-  background: rgba(4, 8, 16, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(3, 6, 14, 0.76);
+  backdrop-filter: blur(5px);
 }
-dialog form, dialog { display: grid; gap: 11px; }
+dialog { display: grid; gap: 12px; }
 dialog h3 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   text-transform: none;
-  letter-spacing: -0.02em;
-  font-size: 1.15rem;
+  letter-spacing: -0.025em;
+  font-size: 1.2rem;
   color: var(--texte);
 }
 dialog label {
@@ -434,21 +499,41 @@ dialog label {
 }
 #suspendre {
   background: var(--alerte-fond);
-  border-color: rgba(240, 180, 90, 0.35);
+  border-color: rgba(245, 185, 91, 0.38);
   color: var(--alerte);
 }
 #suspendre:hover { border-color: var(--alerte); }
 #reactiver {
   background: var(--accent-doux);
-  border-color: rgba(59, 102, 245, 0.4);
-  color: #9cb8ff;
+  border-color: rgba(68, 112, 255, 0.42);
+  color: #a8c1ff;
 }
 #zone-solde {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
-  padding-top: 8px;
+  padding: 12px 0 0;
+  margin: 0;
+  background: none;
+  border: none;
   border-top: 1px solid var(--bord);
+  border-radius: 0;
+}
+#zone-danger {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(248, 113, 113, 0.32);
+}
+#supprimer {
+  background: var(--danger-fond);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--danger);
+}
+#supprimer:hover {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: var(--danger);
 }
 #fermer { background: transparent; color: var(--gris); }
 #fermer:hover { color: var(--texte); }
@@ -458,7 +543,7 @@ dialog label {
   color: var(--danger);
   background: var(--danger-fond);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 9px 12px;
 }
 #erreur:empty { display: none; }
 
@@ -466,7 +551,7 @@ dialog label {
 #msg {
   position: fixed;
   z-index: 20;
-  bottom: 16px;
+  bottom: 18px;
   left: 16px;
   right: 16px;
   max-width: 520px;
@@ -479,7 +564,7 @@ dialog label {
   font-size: 0.86rem;
   font-weight: 600;
   text-align: center;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62);
 }
 
 /* --- Mobile --- */
@@ -511,7 +596,14 @@ dialog label {
 }
 </style></head><body>
 <header><b>Metanoïa Entreprise</b><span id="qui"></span><button id="sortir" hidden>Se déconnecter</button></header>
-<form id="connexion"><h2>Accès réservé</h2><input name="id" placeholder="Identifiant" aria-label="Identifiant" required autocomplete="username"><input name="code" type="password" placeholder="Code" aria-label="Code" required autocomplete="current-password"><button class="p">Se connecter</button></form>
+<form id="connexion">
+  <h2>Accès réservé</h2>
+  <p class="sous-titre">Connectez-vous pour gérer vos membres et consulter le journal.</p>
+  <input name="id" placeholder="Identifiant ou e-mail" aria-label="Identifiant" required autocomplete="username">
+  <input name="code" type="password" placeholder="Code" aria-label="Code" required autocomplete="current-password">
+  <button class="p">Se connecter</button>
+</form>
+
 <main id="tableau" hidden>
   <nav class="tabs" role="tablist" aria-label="Navigation tableau de bord">
     <button type="button" role="tab" data-tab="apercu" aria-selected="true">Vue d’ensemble</button>
@@ -546,7 +638,7 @@ dialog label {
         <span>Recherche, filtre et export CSV</span>
       </div>
       <div class="barre">
-        <input id="recherche" type="search" placeholder="Rechercher un membre..." aria-label="Rechercher">
+        <input id="recherche" type="search" placeholder="Rechercher un membre (prénom, ID, e-mail)..." aria-label="Rechercher">
         <select id="filtre" aria-label="Filtre"><option value="">Tous</option><option value="1">Suspendus</option></select>
         <button id="export">Exporter CSV</button>
       </div>
@@ -559,7 +651,7 @@ dialog label {
         <span>Gestion des accès employés et PDG</span>
       </div>
       <form id="f-equipe">
-        <input name="id" placeholder="Identifiant" aria-label="Identifiant" required>
+        <input name="id" placeholder="Identifiant ou e-mail" aria-label="Identifiant" required>
         <input name="code" type="password" placeholder="Code (8 caractères min.)" aria-label="Code" autocomplete="new-password">
         <select name="role" aria-label="Rôle"><option value="employe">Employé</option><option value="pdg">PDG</option></select>
         <select name="actif" aria-label="Accès"><option value="1">Accès actif</option><option value="">Accès désactivé</option></select>
@@ -577,13 +669,36 @@ dialog label {
     </section>
   </div>
 </main>
-<dialog id="gestion"><h3 id="cible"></h3>
-<label>Durée <select id="duree"><option value="1">1 heure</option><option value="24">24 heures</option><option value="168">7 jours</option><option value="720">30 jours</option><option value="date">Jusqu’à une date</option><option value="">Jusqu’à réactivation</option></select></label>
-<input id="fin" type="datetime-local" aria-label="Date de fin" hidden><input id="motif" placeholder="Motif" aria-label="Motif" maxlength="120">
-<button id="suspendre">Suspendre</button><button id="reactiver">Réactiver</button>
-<div id="zone-solde" class="barre"><input id="montant" type="number" step="0.01" placeholder="Metos (+ ou −)" aria-label="Montant"><button id="ajuster">Ajuster le solde</button></div>
-<button id="fermer">Fermer</button><p id="erreur" role="alert"></p></dialog>
+
+<dialog id="gestion">
+  <h3 id="cible"></h3>
+  <label>Durée
+    <select id="duree">
+      <option value="1">1 heure</option>
+      <option value="24">24 heures</option>
+      <option value="168">7 jours</option>
+      <option value="720">30 jours</option>
+      <option value="date">Jusqu’à une date</option>
+      <option value="">Jusqu’à réactivation</option>
+    </select>
+  </label>
+  <input id="fin" type="datetime-local" aria-label="Date de fin" hidden>
+  <input id="motif" placeholder="Motif" aria-label="Motif" maxlength="120">
+  <button id="suspendre">Suspendre</button>
+  <button id="reactiver">Réactiver</button>
+  <div id="zone-solde">
+    <input id="montant" type="number" step="0.01" placeholder="Metos (+ ou −)" aria-label="Montant">
+    <button id="ajuster">Ajuster le solde</button>
+  </div>
+  <div id="zone-danger" hidden>
+    <button id="supprimer" type="button">Supprimer définitivement ce compte et son journal</button>
+  </div>
+  <button id="fermer">Fermer</button>
+  <p id="erreur" role="alert"></p>
+</dialog>
+
 <p id="msg" role="status" hidden></p>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 // Clé « publishable » : publique par conception. Ne mettez jamais ici une clé secrète (sb_secret_… ou service_role).
@@ -596,9 +711,12 @@ window.CONFIG = {
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s), C=window.CONFIG;
 const db=window.supabase.createClient(C.VITE_SUPABASE_URL,C.VITE_SUPABASE_ANON_KEY,{auth:{persistSession:false}});
 let jeton=null, data=null, choisi=null, ongletActif='apercu';
+
+const normaliserEmail=v=>String(v??'').trim().toLowerCase();
 const dire=t=>{$('#msg').textContent=t;$('#msg').hidden=!t;clearTimeout(dire.t);dire.t=setTimeout(()=>$('#msg').hidden=true,5000)};
 const texteErreur=e=>e.code==='P0001'?e.message:'Opération impossible. Vérifiez la connexion et le script SQL.';
-function el(tag,texte,classe){const n=document.createElement(tag);n.textContent=texte;if(classe)n.className=classe;return n}
+
+function el(tag,texte,classe){const n=document.createElement(tag);if(texte!=null)n.textContent=texte;if(classe)n.className=classe;return n}
 function ouvrirOnglet(nom){
   if(nom==='equipe'&&data&&data.role!=='pdg')return;
   ongletActif=nom;
@@ -606,7 +724,18 @@ function ouvrirOnglet(nom){
   $$('[data-vue]').forEach(s=>s.hidden=s.dataset.vue!==nom);
 }
 $$('[data-tab]').forEach(b=>b.onclick=()=>ouvrirOnglet(b.dataset.tab));
-function sortir(t){jeton=data=choisi=null;$('#gestion').close();['#membres','#equipe','#journal'].forEach(s=>$(s).replaceChildren());$('#qui').textContent='';$('#tableau').hidden=$('#sortir').hidden=true;$('#connexion').hidden=false;ouvrirOnglet('apercu');if(t)dire(t)}
+
+function sortir(t){
+  jeton=data=choisi=null;
+  $('#gestion').close();
+  ['#membres','#equipe','#journal'].forEach(s=>$(s).replaceChildren());
+  $('#qui').textContent='';
+  $('#tableau').hidden=$('#sortir').hidden=true;
+  $('#connexion').hidden=false;
+  ouvrirOnglet('apercu');
+  if(t)dire(t);
+}
+
 async function charger(){
   const j=jeton;if(!j)return;
   const r=await db.rpc('e_tableau',{p_jeton:j});
@@ -614,48 +743,117 @@ async function charger(){
   if(r.error)return r.error.message==='Session expirée.'?sortir(r.error.message):dire(texteErreur(r.error));
   data=r.data;peindre();
 }
-const visibles=()=>data.membres.filter(m=>(!$('#filtre').value||m.suspendu)&&`${m.prenom} ${m.numero} ${m.email||''}`.toLowerCase().includes($('#recherche').value.toLowerCase()));
+
+const visibles=()=>data.membres.filter(m=>{
+  const q=normaliserEmail($('#recherche').value);
+  return(!$('#filtre').value||m.suspendu)&&`${m.prenom} ${m.numero} ${m.email||''}`.toLowerCase().includes(q);
+});
+
 function peindre(){
   const pdg=data.role==='pdg';
   $('#qui').textContent=`${data.moi}, ${pdg?'PDG':'Employé'}`;
   $('#s1').textContent=data.membres.length;
   $('#s2').textContent=data.membres.reduce((t,m)=>t+Number(m.solde),0).toLocaleString('fr-FR');
   $('#s3').textContent=data.membres.filter(m=>m.suspendu).length;
+
   $('#membres').replaceChildren(...visibles().map(m=>{
-    const d=el('div','','ligne'),g=el('div',''),b=el('button','Gérer');
-    g.append(el('b',m.prenom),el('small',`${m.numero} · ${m.email||'sans email'}`),el('small',`${Number(m.solde).toLocaleString('fr-FR')} Metos${m.suspendu?' · SUSPENDU '+(m.jusqua?'jusqu’au '+new Date(m.jusqua).toLocaleString('fr-FR'):'jusqu’à réactivation')+(m.motif?' : '+m.motif:''):''}`));
-    b.onclick=()=>{choisi=m;$('#cible').textContent=m.prenom;$('#motif').value=$('#montant').value=$('#erreur').textContent='';$('#reactiver').hidden=!m.suspendu;$('#zone-solde').hidden=!pdg;$('#gestion').showModal()};
-    d.append(g,b);return d}));
+    const d=el('div',null,'ligne'),
+          gauche=el('div',null,'ligne-gauche'),
+          av=el('div',(m.prenom||'?').charAt(0),'avatar'),
+          info=el('div',null,'ligne-info'),
+          nomLigne=el('div',null,'ligne-nom'),
+          badge=el('span',m.suspendu?'Suspendu':'Actif',`badge ${m.suspendu?'suspendu':'actif'}`),
+          b=el('button','Gérer');
+    nomLigne.append(el('b',m.prenom),badge);
+    info.append(
+      nomLigne,
+      el('small',`${m.numero} · ${m.email?normaliserEmail(m.email):'sans email'}`),
+      el('small',`${Number(m.solde).toLocaleString('fr-FR')} Metos${m.suspendu?' · '+(m.jusqua?'jusqu’au '+new Date(m.jusqua).toLocaleString('fr-FR'):'jusqu’à réactivation')+(m.motif?' : '+m.motif:''):''}`)
+    );
+    gauche.append(av,info);
+    b.onclick=()=>{
+      choisi=m;
+      $('#cible').textContent=m.prenom;
+      $('#motif').value=$('#montant').value=$('#erreur').textContent='';
+      $('#reactiver').hidden=!m.suspendu;
+      $('#zone-solde').hidden=!pdg;
+      $('#zone-danger').hidden=!pdg;
+      $('#gestion').showModal();
+    };
+    d.append(gauche,b);
+    return d;
+  }));
+
   if(!$('#membres').children.length)$('#membres').append(el('p','Aucun membre à afficher.'));
   $('#tab-equipe').hidden=!pdg;
   if(!pdg&&ongletActif==='equipe')ouvrirOnglet('apercu');
   $('#equipe').replaceChildren(...(data.equipe||[]).map(a=>el('div',`${a.identifiant} · ${a.role==='pdg'?'PDG':'Employé'} · ${a.actif?'actif':'désactivé'}`,'ligne')));
   $('#journal').replaceChildren(...data.journal.map(x=>el('div',`${new Date(x.le).toLocaleString('fr-FR')} · ${x.auteur} · ${x.action} · ${x.cible} ${x.detail||''}`,'ligne')));
 }
-$('#connexion').onsubmit=async ev=>{ev.preventDefault();const v=Object.fromEntries(new FormData(ev.target));
-  const r=await db.rpc('e_connexion',{p_id:v.id.trim(),p_code:v.code});
+
+$('#connexion').onsubmit=async ev=>{
+  ev.preventDefault();
+  const v=Object.fromEntries(new FormData(ev.target));
+  const idNormalise=normaliserEmail(v.id);
+  const r=await db.rpc('e_connexion',{p_id:idNormalise,p_code:v.code});
   if(r.error)return dire(texteErreur(r.error));
   if(!r.data)return dire('Accès refusé. Après 5 erreurs, attendez 15 minutes.');
-  jeton=r.data.jeton;ev.target.reset();ev.target.hidden=true;$('#tableau').hidden=$('#sortir').hidden=false;ouvrirOnglet('apercu');charger()};
+  jeton=r.data.jeton;
+  ev.target.reset();
+  ev.target.hidden=true;
+  $('#tableau').hidden=$('#sortir').hidden=false;
+  ouvrirOnglet('apercu');
+  charger();
+};
+
 async function agir(action,plus){
   const r=await db.rpc('e_action',{p_jeton:jeton,p_membre:choisi.id,p_action:action,...plus});
   if(r.error)return $('#erreur').textContent=texteErreur(r.error);
-  $('#gestion').close();dire('Action enregistrée.');charger()}
+  $('#gestion').close();
+  dire('Action enregistrée.');
+  charger();
+}
+
 $('#duree').onchange=()=>$('#fin').hidden=$('#duree').value!=='date';
-$('#suspendre').onclick=()=>{const d=$('#duree').value;
+$('#suspendre').onclick=()=>{
+  const d=$('#duree').value;
   if(d==='date'&&!$('#fin').value)return $('#erreur').textContent='Choisissez une date.';
-  agir('suspendre',{p_jusqua:d==='date'?new Date($('#fin').value).toISOString():d?new Date(Date.now()+d*36e5).toISOString():null,p_motif:$('#motif').value})};
+  agir('suspendre',{p_jusqua:d==='date'?new Date($('#fin').value).toISOString():d?new Date(Date.now()+d*36e5).toISOString():null,p_motif:$('#motif').value});
+};
 $('#reactiver').onclick=()=>agir('reactiver');
 $('#ajuster').onclick=()=>agir('solde',{p_montant:Number($('#montant').value),p_motif:$('#motif').value});
+
+$('#supprimer').onclick=async()=>{
+  if(!choisi||!confirm(`Supprimer définitivement le compte de « ${choisi.prenom} » ainsi que son journal dans la base de données ? Cette action est irréversible.`))return;
+  const r=await db.rpc('e_supprimer_membre',{p_jeton:jeton,p_membre:choisi.id});
+  if(r.error)return $('#erreur').textContent=texteErreur(r.error);
+  $('#gestion').close();
+  dire('Compte et journal associés supprimés.');
+  charger();
+};
+
 $('#fermer').onclick=()=>$('#gestion').close();
-$('#f-equipe').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,v=Object.fromEntries(new FormData(f));
-  const r=await db.rpc('e_equipe',{p_jeton:jeton,p_id:v.id.trim(),p_code:v.code,p_role:v.role,p_actif:!!v.actif});
-  if(r.error)return dire(texteErreur(r.error));f.reset();dire('Équipe mise à jour.');charger()};
+
+$('#f-equipe').onsubmit=async ev=>{
+  ev.preventDefault();
+  const f=ev.target,v=Object.fromEntries(new FormData(f));
+  const idNormalise=normaliserEmail(v.id);
+  const r=await db.rpc('e_equipe',{p_jeton:jeton,p_id:idNormalise,p_code:v.code,p_role:v.role,p_actif:!!v.actif});
+  if(r.error)return dire(texteErreur(r.error));
+  f.reset();
+  dire('Équipe mise à jour.');
+  charger();
+};
+
 $('#recherche').oninput=$('#filtre').onchange=()=>data&&peindre();
-$('#export').onclick=()=>{if(!data)return;
+
+$('#export').onclick=()=>{
+  if(!data)return;
   const c=v=>`"${String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;
-  const csv=[['Prénom','Identifiant','Email','Solde'],...visibles().map(m=>[m.prenom,m.numero,m.email,m.solde])].map(l=>l.map(c).join(';')).join('\n');
-  const a=el('a','');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='membres.csv';a.click();URL.revokeObjectURL(a.href)};
+  const csv=[['Prénom','Identifiant','Email','Solde'],...visibles().map(m=>[m.prenom,m.numero,m.email?normaliserEmail(m.email):'',m.solde])].map(l=>l.map(c).join(';')).join('\n');
+  const a=el('a','');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='membres.csv';a.click();URL.revokeObjectURL(a.href);
+};
+
 $('#sortir').onclick=async()=>{const j=jeton;sortir('Vous êtes déconnecté.');await db.rpc('e_deconnexion',{p_jeton:j})};
 setInterval(()=>{if(!document.hidden)charger()},15000);
 </script></body></html>
